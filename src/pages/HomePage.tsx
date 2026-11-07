@@ -6,7 +6,11 @@ import WhySidewaysSection from "@/components/sections/nehaj/WhySidewaysSection";
 import ProcessSection from "@/components/sections/nehaj/ProcessSection";
 import OneProjectSection from "@/components/sections/nehaj/OneProjectSection";
 import AboutSection from "@/components/sections/nehaj/AboutSection";
-import ServicesSection from "@/components/sections/nehaj/ServicesSection";
+import WhatWeBuildSection from "@/components/sections/nehaj/WhatWeBuildSection";
+import OurWorkSection from "@/components/sections/nehaj/OurWorkSection";
+import WhatItCostsSection from "@/components/sections/nehaj/WhatItCostsSection";
+import LivingThroughItSection from "@/components/sections/nehaj/LivingThroughItSection";
+import HowYoureProtectedSection from "@/components/sections/nehaj/HowYoureProtectedSection";
 import PromiseSection from "@/components/sections/nehaj/PromiseSection";
 import FeasibilityBookingSection from "@/components/sections/nehaj/FeasibilityBookingSection";
 import FaqSection from "@/components/sections/nehaj/FaqSection";
@@ -42,8 +46,24 @@ export default function HomePage() {
         <AboutSection />
       </SectionErrorBoundary>
 
-      <SectionErrorBoundary name="core-services">
-        <ServicesSection />
+      <SectionErrorBoundary name="what-we-build">
+        <WhatWeBuildSection />
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary name="our-work">
+        <OurWorkSection />
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary name="what-it-costs">
+        <WhatItCostsSection />
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary name="living-through-it">
+        <LivingThroughItSection />
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary name="how-youre-protected">
+        <HowYoureProtectedSection />
       </SectionErrorBoundary>
 
       <SectionErrorBoundary name="our-promise">
