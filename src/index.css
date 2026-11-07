@@ -4,16 +4,18 @@
 @import "./styles/animations.css";
 
 :root {
-  /* @colorThemes/lightTheme/grayNavyBlue */
+  /* Warm cream background, deep charcoal text, natural oak and muted forest-green/burnt-orange accents */
   --background: #f6f0e9;
   --card: #efe7dd;
-  --foreground: #2b180a;
-  --primary-cta: #2b180a;
+  --foreground: #231f20;
+  --primary-cta: #8b5a2b;
   --primary-cta-text: #f6f0e9;
   --secondary-cta: #efe7dd;
-  --secondary-cta-text: #2b180a;
-  --accent: #94877c;
-  --background-accent: #afa094;
+  --secondary-cta-text: #231f20;
+  --accent: #8b5a2b;
+  --accent-green: #3a5a40;
+  --accent-orange: #c05a2b;
+  --background-accent: #e3d9cc;
 
   /* @layout/border-radius/rounded */
   --radius: 1.5rem;

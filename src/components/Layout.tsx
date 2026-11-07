@@ -1,127 +1,74 @@
-import FooterSimpleMedia from '@/components/sections/footer/FooterSimpleMedia';
-import NavbarFullscreenStatic from '@/components/ui/NavbarFullscreenStatic';
+import NavbarInline from '@/components/ui/NavbarInline';
+import FooterSimple from '@/components/sections/footer/FooterSimple';
 import SectionErrorBoundary from "@/components/ui/SectionErrorBoundary";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
+import StickyMobileBar from "@/components/sections/nehaj/StickyMobileBar";
 import { Outlet } from 'react-router-dom';
 import { StyleProvider } from "@/components/ui/StyleProvider";
 
 export default function Layout() {
   const navItems = [
-  {
-    "name": "About",
-    "href": "#about"
-  },
-  {
-    "name": "Projects",
-    "href": "#projects"
-  },
-  {
-    "name": "Testimonials",
-    "href": "#testimonials"
-  },
-  {
-    "name": "Contact",
-    "href": "#contact"
-  },
-  {
-    "name": "Hero",
-    "href": "#hero"
-  },
-  {
-    "name": "Process",
-    "href": "#process"
-  },
-  {
-    "name": "Faq",
-    "href": "#faq"
-  }
-];
+    { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Our Promise", href: "#promise" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Book Visit", href: "#book" },
+  ];
 
   return (
-    <StyleProvider buttonVariant="bubble" siteBackground="gridDots" heroBackground="gradientBars">
+    <StyleProvider buttonVariant="bubble" siteBackground="gridDots">
       <SiteBackgroundSlot />
       <SectionErrorBoundary name="navbar">
-        <NavbarFullscreenStatic
-      logo="CraftRenovations"
-      ctaButton={{
-        text: "Get a Quote",
-        href: "#contact",
-      }}
-     navItems={navItems} />
+        <NavbarInline
+          logo="Nehaj Renovations"
+          navItems={navItems}
+          ctaButton={{
+            text: "Book your free feasibility visit",
+            href: "#book",
+          }}
+        />
       </SectionErrorBoundary>
-      <main className="flex-grow">
+      <main className="flex-grow pb-16 md:pb-0">
         <Outlet />
       </main>
       <SectionErrorBoundary name="footer">
-        <FooterSimpleMedia
-      imageSrc="http://img.b2bpic.net/free-photo/vertical-shot-modern-white-building-facade_181624-29733.jpg"
-      brand="CraftRenovations"
-      columns={[
-        {
-          title: "Company",
-          items: [
+        <FooterSimple
+          brand="Nehaj Renovations"
+          columns={[
             {
-              label: "About Us",
-              href: "#about",
+              title: "Contact Direct",
+              items: [
+                { label: "Call / Text: (647) 675-5509", href: "tel:6476755509" },
+                { label: "Email: peter.nehaj@gmail.com", href: "mailto:peter.nehaj@gmail.com" },
+                { label: "Owner: Peter Nehaj (Lead Carpenter)", href: "#about" },
+              ],
             },
             {
-              label: "Careers",
-              href: "#",
+              title: "Service Area",
+              items: [
+                { label: "Cochrane, Alberta", href: "#vsl" },
+                { label: "Calgary, Alberta", href: "#vsl" },
+                { label: "One project at a time", href: "#promise" },
+              ],
             },
             {
-              label: "Partners",
-              href: "#",
+              title: "Renovations",
+              items: [
+                { label: "Basement Development", href: "#services" },
+                { label: "Garage Transformation", href: "#services" },
+                { label: "Trim & Finish Carpentry", href: "#services" },
+                { label: "Flooring & Interior Refresh", href: "#services" },
+                { label: "Bathroom & Kitchen Refresh", href: "#services" },
+              ],
             },
-          ],
-        },
-        {
-          title: "Services",
-          items: [
-            {
-              label: "Kitchens",
-              href: "#projects",
-            },
-            {
-              label: "Bathrooms",
-              href: "#projects",
-            },
-            {
-              label: "Remodels",
-              href: "#projects",
-            },
-          ],
-        },
-        {
-          title: "Legal",
-          items: [
-            {
-              label: "Privacy Policy",
-              href: "#",
-            },
-            {
-              label: "Terms of Service",
-              href: "#",
-            },
-          ],
-        },
-      ]}
-      copyright="© 2024 CraftRenovations. All rights reserved."
-      links={[
-        {
-          label: "Instagram",
-          href: "#",
-        },
-        {
-          label: "LinkedIn",
-          href: "#",
-        },
-        {
-          label: "Twitter",
-          href: "#",
-        },
-      ]}
-    />
+          ]}
+          copyright="© 2026 Nehaj Renovations. All rights reserved."
+          links={[
+            { label: "Book Free Feasibility Visit", href: "#book" },
+          ]}
+        />
       </SectionErrorBoundary>
+      <StickyMobileBar />
     </StyleProvider>
   );
 }
