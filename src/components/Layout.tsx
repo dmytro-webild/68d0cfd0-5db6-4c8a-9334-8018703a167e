@@ -9,12 +9,11 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 
 export default function Layout() {
   const navItems = [
-    { name: "What We Build", href: "#what-we-build" },
+    { name: "Services", href: "#what-we-build" },
     { name: "Our Work", href: "#our-work" },
-    { name: "Costs", href: "#costs" },
-    { name: "Living Through It", href: "#living-through-it" },
-    { name: "Protection", href: "#protection" },
-    { name: "FAQ", href: "#faq" },
+    { name: "Our Process", href: "#process" },
+    { name: "Investment", href: "#costs" },
+    { name: "About Us", href: "#about" },
   ];
 
   return (
@@ -26,7 +25,7 @@ export default function Layout() {
           logo="Nehaj Renovations"
           navItems={navItems}
           ctaButton={{
-            text: "Book your free feasibility visit",
+            text: "Book a Consultation",
             href: "#book",
           }}
         />

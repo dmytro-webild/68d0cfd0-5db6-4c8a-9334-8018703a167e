@@ -1,24 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "./styles/masks.css";
 @import "./styles/animations.css";
 
 :root {
-  /* Warm cream background, deep charcoal text, natural oak and muted forest-green/burnt-orange accents */
-  --background: #f6f0e9;
-  --card: #efe7dd;
-  --foreground: #231f20;
-  --primary-cta: #8b5a2b;
-  --primary-cta-text: #f6f0e9;
-  --secondary-cta: #efe7dd;
-  --secondary-cta-text: #231f20;
-  --accent: #8b5a2b;
-  --accent-green: #3a5a40;
-  --accent-orange: #c05a2b;
-  --background-accent: #e3d9cc;
+  /* Architectural Color Palette: Charcoal (#1C2023), Warm White (#F7F7F5), Stone Grey (#D6D5D0), Forest Green (#243D36) */
+  --background: #F7F7F5;
+  --card: #FFFFFF;
+  --foreground: #1C2023;
+  --primary-cta: #1C2023;
+  --primary-cta-text: #F7F7F5;
+  --secondary-cta: #F7F7F5;
+  --secondary-cta-text: #1C2023;
+  --accent: #243D36;
+  --accent-green: #243D36;
+  --accent-orange: #243D36;
+  --background-accent: #EBEBE8;
+  --stone: #D6D5D0;
+  --charcoal: #1C2023;
+  --forest: #243D36;
 
   /* @layout/border-radius/rounded */
-  --radius: 1.5rem;
+  --radius: 1rem;
 
   /* @layout/content-width/medium */
   --width-content-width: clamp(40rem, 72.5vw, 100rem);
@@ -90,8 +93,8 @@
   --color-background-accent: var(--background-accent);
 
   /* Fonts */
-  --font-sans: 'Inter', sans-serif;
-  --font-tight: "Inter Tight", sans-serif;
+  --font-sans: 'Inter', 'Manrope', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
   --font-mono: monospace;
 
   /* Border Radius */
@@ -139,7 +142,7 @@ body {
   margin: 0;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Manrope', sans-serif;
   position: relative;
   min-height: 100vh;
   overscroll-behavior: none;
@@ -152,33 +155,41 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
-/* Default card/button styles. Template theme.css imports come after this file
-   in template routes, so template-specific styles win there. */
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+/* Architectural Card & Button Styles */
 
 .card {
-  /* WEBILD_CARD_STYLE */
-  /* @cards/gradient-bordered */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-card) 100%, var(--color-accent) 5%) -35%, var(--color-card) 65%);
-  box-shadow: 0px 0px 10px 4px color-mix(in srgb, var(--color-accent) 4%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
+  background-color: #FFFFFF;
+  border: 1px solid #D6D5D0;
+  box-shadow: 0 4px 20px -2px rgba(28, 32, 35, 0.04);
 }
 
 .primary-button {
-  /* WEBILD_PRIMARY_BUTTON */
-  /* @primaryButtons/gradient */
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-primary-cta) 75%, transparent), var(--color-primary-cta));
-  box-shadow: color-mix(in srgb, var(--color-background) 25%, transparent) 0px 1px 1px 0px inset, color-mix(in srgb, var(--color-primary-cta) 15%, transparent) 3px 3px 3px 0px;
+  background-color: #1C2023;
+  color: #F7F7F5;
+  border: 1px solid #1C2023;
+  transition: all 0.2s ease-in-out;
+}
+
+.primary-button:hover {
+  background-color: #243D36;
+  border-color: #243D36;
 }
 
 .secondary-button {
-  /* WEBILD_SECONDARY_BUTTON */
-  /* @secondaryButtons/radial-glow */
-  background:
-    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--color-accent) 15%, transparent) 0%, transparent 40%),
-    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--color-accent) 15%, transparent) 0%, transparent 40%),
-    var(--color-secondary-cta);
-  box-shadow: 2.10837px 3.16256px 9.48767px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  background-color: #F7F7F5;
+  color: #1C2023;
+  border: 1px solid #D6D5D0;
+  transition: all 0.2s ease-in-out;
+}
+
+.secondary-button:hover {
+  border-color: #1C2023;
+  background-color: #FFFFFF;
 }

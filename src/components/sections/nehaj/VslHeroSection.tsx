@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { Play, Hammer, Clock, ShieldCheck, Captions } from "lucide-react";
+import { Play, Hammer, MapPin, Award } from "lucide-react";
 import Button from "@/components/ui/Button";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import ImageUploadSlot from "./ImageUploadSlot";
 
 export default function VslHeroSection() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -12,7 +11,6 @@ export default function VslHeroSection() {
     if (isPlaying && videoRef.current) {
       videoRef.current.muted = false;
       videoRef.current.play().catch(() => {
-        // Fallback if browser blocks unmuted autoplay
         if (videoRef.current) {
           videoRef.current.muted = true;
           videoRef.current.play();
@@ -22,137 +20,181 @@ export default function VslHeroSection() {
   }, [isPlaying]);
 
   return (
-    <section id="vsl" data-section="vsl" className="relative pt-24 pb-16 md:pt-32 md:pb-24">
+    <section id="vsl" data-section="vsl" className="relative py-16 md:py-24 lg:py-28 bg-[#F7F7F5] overflow-hidden">
       <div className="w-content-width mx-auto">
-        <div className="flex flex-col">
-          {/* Pre-headline (small caps) - order 1 */}
-          <ScrollReveal variant="fade" className="order-1 mb-3 sm:mb-4">
-            <span className="inline-block font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase text-accent bg-accent/10 px-3.5 py-1.5 rounded-full border border-accent/25">
-              FOR COCHRANE &amp; CALGARY HOMEOWNERS WITH AN UNFINISHED BASEMENT OR GARAGE
-            </span>
-          </ScrollReveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* Left Column: Editorial Copy, CTAs, Credibility Points */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            
+            {/* Architectural Badge */}
+            <ScrollReveal variant="fade" className="mb-4">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase text-[#243D36] bg-[#243D36]/10 px-3.5 py-1.5 rounded-full border border-[#243D36]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#243D36]" />
+                Calgary &amp; Cochrane • Architectural Renovations
+              </span>
+            </ScrollReveal>
 
-          {/* H1 - order 2 */}
-          <ScrollReveal variant="slide-up" delay={0.1} className="order-2 mb-4 md:mb-6">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-foreground tracking-tight leading-[1.1]">
-              The cheapest room you&apos;ll ever add to your house is the one already under it.
-            </h1>
-          </ScrollReveal>
+            {/* Main Editorial Headline */}
+            <ScrollReveal variant="slide-up" delay={0.1} className="mb-6">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#1C2023] tracking-tight leading-[1.08]">
+                Your basement deserves more than an ordinary renovation.
+              </h1>
+            </ScrollReveal>
 
-          {/* Subheadline - order 4 on mobile (<md), order 3 on desktop (>=md) */}
-          <ScrollReveal variant="slide-up" delay={0.2} className="order-4 md:order-3 mb-8">
-            <p className="text-lg md:text-xl text-foreground/90 max-w-4xl leading-relaxed font-sans">
-              Family-run, carpenter-led renovations. We take one project at a time, so your job is the only job. And you&apos;ll know your exact price before we frame a single wall.
-            </p>
-          </ScrollReveal>
+            {/* Supporting Text */}
+            <ScrollReveal variant="slide-up" delay={0.2} className="mb-8">
+              <p className="text-base sm:text-lg md:text-xl text-[#1C2023]/80 font-sans leading-relaxed">
+                Family-run and carpenter-led, we create thoughtfully planned basements and garages in Calgary and Cochrane. Experienced craftsmanship, personal attention, and a clear plan from day one.
+              </p>
+            </ScrollReveal>
 
-          {/* VIDEO - order 3 on mobile (<md), order 4 on desktop (>=md) */}
-          <ScrollReveal variant="slide-up" delay={0.3} className="order-3 md:order-4 mb-10 w-full">
-            <div className="-mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full card rounded-none sm:rounded-2xl border-x-0 sm:border border-accent/30 p-2 sm:p-4 shadow-2xl bg-card">
-              <div className="relative aspect-video rounded-none sm:rounded-xl overflow-hidden bg-foreground/10 flex flex-col justify-center items-center">
-                {!isPlaying ? (
-                  <div className="relative w-full h-full group">
-                    <ImageUploadSlot
-                      label="[UPLOAD: 16:9 VSL video thumbnail – Peter Nehaj introduction]"
-                      aspectRatio="aspect-video"
-                      className="w-full h-full border-none rounded-none"
-                    />
-
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20" />
-
-                    {/* Top Label Badge */}
-                    <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2">
-                      <span className="px-3 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider bg-accent text-primary-cta-text rounded-full shadow-lg flex items-center gap-1.5">
-                        <Play className="w-3.5 h-3.5 fill-current" /> Watch this first
-                      </span>
-                    </div>
-
-                    {/* Big Center Play Button */}
-                    <button
-                      type="button"
-                      onClick={() => setIsPlaying(true)}
-                      className="absolute inset-0 m-auto size-20 sm:size-24 rounded-full bg-accent text-primary-cta-text flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer group-hover:bg-accent/90 focus:outline-none focus:ring-4 focus:ring-accent/50"
-                      aria-label="Play VSL Video Sales Letter with sound"
-                    >
-                      <Play className="w-9 h-9 sm:w-11 sm:h-11 fill-current translate-x-1" />
-                    </button>
-
-                    {/* Bottom Info Bar */}
-                    <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white flex items-center justify-between gap-4">
-                      <div className="text-left">
-                        <p className="text-sm sm:text-base font-semibold drop-shadow">
-                          Video Sales Letter with Peter Nehaj
-                        </p>
-                        <p className="text-xs text-white/80 hidden sm:block drop-shadow">
-                          Click to play with sound • Captions enabled
-                        </p>
-                      </div>
-                      <span className="text-xs bg-black/60 backdrop-blur-md px-2.5 py-1 rounded text-white/90 border border-white/20 font-mono">
-                        16:9 VSL
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="relative w-full h-full bg-black flex flex-col items-center justify-center">
-                    <video
-                      ref={videoRef}
-                      className="w-full h-full object-cover"
-                      controls
-                      autoPlay
-                      playsInline
-                    >
-                      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-                      <track
-                        kind="captions"
-                        srcLang="en"
-                        label="English Captions"
-                        default
-                      />
-                      Your browser does not support the video tag.
-                    </video>
-                    <div className="absolute top-3 right-3 bg-black/70 text-white text-xs px-2.5 py-1 rounded-md backdrop-blur-md flex items-center gap-1.5">
-                      <Captions className="w-3.5 h-3.5 text-accent" /> Captions On
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Directly under the video - order 5 */}
-          <ScrollReveal variant="slide-up" delay={0.4} className="order-5 flex flex-col items-center text-center max-w-2xl mx-auto w-full">
-            {/* Primary CTA Button */}
-            <div className="w-full sm:w-auto">
+            {/* Action Buttons */}
+            <ScrollReveal variant="slide-up" delay={0.3} className="mb-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Button
-                text="Book your free feasibility visit"
+                text="Book Your Free Consultation"
                 href="#book"
                 variant="primary"
-                className="w-full sm:w-auto text-lg py-4 px-8 shadow-xl hover:shadow-2xl font-bold"
+                animate={false}
+                className="py-4 px-7 text-center text-sm sm:text-base font-semibold bg-[#1C2023] text-[#F7F7F5] rounded-full hover:bg-[#243D36] transition-colors shadow-sm"
               />
-            </div>
+              <Button
+                text="Explore Our Work"
+                href="#our-work"
+                variant="secondary"
+                animate={false}
+                className="py-4 px-7 text-center text-sm sm:text-base font-semibold bg-[#F7F7F5] text-[#1C2023] border border-[#D6D5D0] rounded-full hover:bg-white hover:border-[#1C2023] transition-colors"
+              />
+            </ScrollReveal>
 
-            {/* Microcopy */}
-            <p className="text-sm text-foreground/80 font-sans font-medium mt-3 mb-6">
-              30 minutes. No pitch. You keep the layout sketch — whoever you hire.
-            </p>
+            {/* Trust Indicators / Credibility Points */}
+            <ScrollReveal variant="slide-up" delay={0.4} className="pt-6 border-t border-[#D6D5D0]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="flex items-start gap-2.5">
+                  <div className="p-1.5 rounded-md bg-[#243D36]/10 text-[#243D36] shrink-0 mt-0.5">
+                    <Hammer className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs sm:text-sm font-semibold text-[#1C2023]">
+                      Family-Owned &amp; Carpenter-Led
+                    </span>
+                  </div>
+                </div>
 
-            {/* Proof Chips */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 w-full">
-              <div className="px-3.5 py-2 rounded-full bg-card border border-accent/30 text-xs sm:text-sm font-medium text-foreground/90 shadow-sm flex items-center gap-2">
-                <Clock className="w-4 h-4 text-accent shrink-0" />
-                <span>20+ years as a carpenter</span>
+                <div className="flex items-start gap-2.5">
+                  <div className="p-1.5 rounded-md bg-[#243D36]/10 text-[#243D36] shrink-0 mt-0.5">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs sm:text-sm font-semibold text-[#1C2023]">
+                      25+ Years of Carpentry Experience
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5">
+                  <div className="p-1.5 rounded-md bg-[#243D36]/10 text-[#243D36] shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="block text-xs sm:text-sm font-semibold text-[#1C2023]">
+                      Serving Calgary &amp; Cochrane
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="px-3.5 py-2 rounded-full bg-card border border-accent/30 text-xs sm:text-sm font-medium text-foreground/90 shadow-sm flex items-center gap-2">
-                <Hammer className="w-4 h-4 text-accent shrink-0" />
-                <span>One project at a time</span>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column: Luxury Basement Photography / Video Display */}
+          <div className="lg:col-span-6">
+            <ScrollReveal variant="slide-up" delay={0.2} className="relative">
+              <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#D6D5D0] shadow-xl bg-white p-3 sm:p-4">
+                <div className="relative aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-[#1C2023]/5 group">
+                  
+                  {!isPlaying ? (
+                    <div className="relative w-full h-full flex flex-col items-center justify-center">
+                      
+                      {/* Luxury Finished Basement Image Showcase */}
+                      <img
+                        src="https://storage.googleapis.com/webild/default/templates/marbella/properties/villa-1.webp"
+                        alt="Luxury Finished Basement Renovation"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+
+                      {/* Subtle Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1C2023]/80 via-[#1C2023]/20 to-transparent" />
+
+                      {/* Top Label Badge */}
+                      <div className="absolute top-4 left-4 flex items-center gap-2">
+                        <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-[#1C2023] text-[#F7F7F5] rounded-full border border-[#D6D5D0]/30 shadow-md">
+                          Architectural Showcase
+                        </span>
+                      </div>
+
+                      {/* Video Sales Letter Play Button */}
+                      <button
+                        type="button"
+                        onClick={() => setIsPlaying(true)}
+                        className="absolute inset-0 m-auto size-16 sm:size-20 rounded-full bg-[#1C2023]/90 text-[#F7F7F5] border border-white/20 flex items-center justify-center shadow-2xl hover:bg-[#243D36] hover:scale-110 active:scale-95 transition-all cursor-pointer group-hover:shadow-2xl"
+                        aria-label="Play Peter Nehaj introduction video"
+                      >
+                        <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current translate-x-0.5" />
+                      </button>
+
+                      {/* Bottom Placeholder / Caption Tag */}
+                      <div className="absolute bottom-4 left-4 right-4 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-semibold tracking-wide text-white drop-shadow">
+                            Luxury Finished Basement Project
+                          </p>
+                          <p className="text-xs text-[#D6D5D0] drop-shadow">
+                            Click center to play Peter&apos;s introduction video
+                          </p>
+                        </div>
+                        <span className="text-[10px] sm:text-xs font-mono bg-[#1C2023]/90 text-[#D6D5D0] px-2.5 py-1 rounded border border-[#D6D5D0]/30 backdrop-blur-sm">
+                          [Placeholder: Real Project Media]
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="relative w-full h-full bg-[#1C2023] flex flex-col items-center justify-center">
+                      <video
+                        ref={videoRef}
+                        className="w-full h-full object-cover"
+                        controls
+                        autoPlay
+                        playsInline
+                      >
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
+                        <track
+                          kind="captions"
+                          srcLang="en"
+                          label="English Captions"
+                          default
+                        />
+                        Your browser does not support the video tag.
+                      </video>
+                      <button
+                        type="button"
+                        onClick={() => setIsPlaying(false)}
+                        className="absolute top-3 right-3 bg-[#1C2023]/80 text-[#F7F7F5] text-xs px-3 py-1 rounded-full border border-white/20 hover:bg-[#243D36] transition-colors"
+                      >
+                        Close Video
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sub-caption below image slot */}
+                <div className="mt-3 px-1 flex items-center justify-between text-xs text-[#1C2023]/70 font-sans">
+                  <span>Custom Woodworking &amp; Finished Space</span>
+                  <span className="font-semibold text-[#243D36]">Calgary &amp; Cochrane</span>
+                </div>
               </div>
-              <div className="px-3.5 py-2 rounded-full bg-card border border-accent/30 text-xs sm:text-sm font-medium text-foreground/90 shadow-sm flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
-                <span>Fixed price before framing</span>
-              </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
+
         </div>
       </div>
     </section>
