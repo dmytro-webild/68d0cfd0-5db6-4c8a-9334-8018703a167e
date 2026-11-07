@@ -11,7 +11,7 @@ export default function Layout() {
   return (
     <div className="bg-white text-[#111111] min-h-screen font-sans flex flex-col">
       {/* HEADER */}
-      <header className="w-full bg-white sticky top-0 z-40">
+      <header className="w-full bg-white sticky top-0 z-40 border-b border-neutral-100">
         <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
           <a href="#" className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]">
             Nehaj Renovations
@@ -39,18 +39,12 @@ export default function Layout() {
       </main>
 
       {/* FOOTER */}
-      <footer className="w-full py-12 text-center text-sm text-neutral-500">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-semibold text-[#111111]">Nehaj Renovations</p>
-          <p>Cochrane and Calgary</p>
-          <a href="tel:6476755509" className="hover:underline font-medium text-[#111111]">
-            (647) 675-5509
-          </a>
-        </div>
+      <footer className="w-full py-8 text-center text-xs sm:text-sm text-neutral-400">
+        <p>Nehaj Renovations · Cochrane and Calgary</p>
       </footer>
 
       {/* STICKY BOTTOM BAR ON MOBILE */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white p-3 z-50 flex items-center justify-between gap-3 md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 p-3 z-50 flex items-center justify-between gap-3 md:hidden">
         <a
           href="tel:6476755509"
           className="flex-1 text-center py-3 px-4 font-bold text-[#111111] bg-neutral-100 rounded-md text-sm"
