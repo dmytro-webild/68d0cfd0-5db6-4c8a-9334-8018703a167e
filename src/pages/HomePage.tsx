@@ -144,7 +144,7 @@ export default function HomePage() {
             Your price is fixed before we build anything.
           </h2>
 
-          <div className="my-12 space-y-8 text-left max-w-[620px] mx-auto">
+          <div className="mt-12 space-y-8 text-left max-w-[620px] mx-auto">
             <p className="text-lg sm:text-[20px] text-[#111111] leading-relaxed">
               <span className="font-black text-[#1F4D3A] text-xl sm:text-2xl mr-2">1.</span>
               We visit, measure, and listen. Free.
@@ -158,13 +158,6 @@ export default function HomePage() {
               You get one price. It only changes if you sign a change first.
             </p>
           </div>
-
-          <button
-            onClick={scrollToForm}
-            className="bg-[#1F4D3A] hover:bg-[#16382a] text-white font-bold text-lg sm:text-xl px-8 py-4 rounded-md transition-all cursor-pointer inline-block"
-          >
-            Book a free visit
-          </button>
         </div>
       </section>
 
@@ -226,18 +219,9 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="text-base sm:text-lg text-neutral-500 text-center mt-12 md:mt-16 mb-8 font-normal">
+          <p className="text-base sm:text-lg text-neutral-500 text-center mt-12 md:mt-16 font-normal">
             Every home is different. You'll get an exact, fixed price after the free visit.
           </p>
-
-          <div className="text-center">
-            <button
-              onClick={scrollToForm}
-              className="bg-[#1F4D3A] hover:bg-[#16382a] text-white font-bold text-lg sm:text-xl px-8 py-4 rounded-md transition-all cursor-pointer inline-block"
-            >
-              Book a free visit
-            </button>
-          </div>
         </div>
       </section>
 
