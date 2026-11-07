@@ -1,5 +1,6 @@
 import SectionErrorBoundary from "@/components/ui/SectionErrorBoundary";
 import VslHeroSection from "@/components/sections/nehaj/VslHeroSection";
+import SoundFamiliarSection from "@/components/sections/nehaj/SoundFamiliarSection";
 import AboutSection from "@/components/sections/nehaj/AboutSection";
 import ServicesSection from "@/components/sections/nehaj/ServicesSection";
 import PromiseSection from "@/components/sections/nehaj/PromiseSection";
@@ -11,6 +12,10 @@ export default function HomePage() {
     <>
       <SectionErrorBoundary name="vsl-hero">
         <VslHeroSection />
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary name="sound-familiar">
+        <SoundFamiliarSection />
       </SectionErrorBoundary>
 
       <SectionErrorBoundary name="about-peter">
