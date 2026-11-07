@@ -29,16 +29,10 @@ export default function HomePage() {
   };
 
   const costItems = [
-    { label: 'Basic basement finishing', price: '$35,000–$55,000' },
-    { label: 'Basement with bathroom', price: '$50,000–$85,000' },
-    { label: 'Premium basement', price: '$90,000–$140,000+' },
-    { label: 'Legal basement suite', price: '$60,000–$130,000+' },
-    { label: 'Kitchen refresh', price: '$10,000–$25,000' },
-    { label: 'Full kitchen renovation', price: '$35,000–$70,000' },
-    { label: 'High-end kitchen', price: '$80,000–$140,000+' },
-    { label: 'Bathroom renovation', price: '$12,000–$25,000' },
-    { label: 'Ensuite renovation', price: '$30,000–$65,000+' },
-    { label: 'Whole-house renovation', price: '$90–$250+ per sq. ft.' },
+    { label: 'Basements', price: '$35,000 – $140,000+' },
+    { label: 'Kitchens', price: '$10,000 – $140,000+' },
+    { label: 'Bathrooms', price: '$12,000 – $65,000+' },
+    { label: 'Whole house', price: '$90 – $250+ / sq. ft.' },
   ];
 
   const faqItems = [
@@ -214,26 +208,36 @@ export default function HomePage() {
 
       {/* 6. WHAT IT COSTS */}
       <section className="py-24 md:py-36 px-6">
-        <div className="max-w-[680px] mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center mb-12">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center mb-12 md:mb-16">
             What it costs.
           </h2>
 
-          <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
             {costItems.map((item, idx) => (
-              <div 
-                key={idx} 
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg text-[#111111]"
-              >
-                <span className="font-normal">{item.label}</span>
-                <span className="font-bold">{item.price}</span>
+              <div key={idx} className="flex flex-col items-center">
+                <span className="text-sm sm:text-base text-neutral-500 font-normal mb-1 sm:mb-2">
+                  {item.label}
+                </span>
+                <span className="text-xl sm:text-2xl md:text-3xl font-bold text-[#111111] tracking-tight">
+                  {item.price}
+                </span>
               </div>
             ))}
           </div>
 
-          <p className="text-base sm:text-lg text-neutral-600 text-center mt-8 font-normal">
-            You'll get an exact, fixed price after the free visit.
+          <p className="text-base sm:text-lg text-neutral-500 text-center mt-12 md:mt-16 mb-8 font-normal">
+            Every home is different. You'll get an exact, fixed price after the free visit.
           </p>
+
+          <div className="text-center">
+            <button
+              onClick={scrollToForm}
+              className="bg-[#1F4D3A] hover:bg-[#16382a] text-white font-bold text-lg sm:text-xl px-8 py-4 rounded-md transition-all cursor-pointer inline-block"
+            >
+              Book a free visit
+            </button>
+          </div>
         </div>
       </section>
 
