@@ -12,13 +12,6 @@ export default function HomePage() {
     projectType: 'Basement',
   });
 
-  const scrollToForm = () => {
-    const formEl = document.getElementById('form');
-    if (formEl) {
-      formEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -70,7 +63,7 @@ export default function HomePage() {
         </div>
 
         {/* Full-width 16:9 video slot for VSL */}
-        <div className="max-w-4xl mx-auto mt-12 mb-10">
+        <div className="max-w-4xl mx-auto mt-12">
           <div 
             onClick={() => setIsPlaying(!isPlaying)}
             className="aspect-video w-full bg-neutral-900 rounded-lg overflow-hidden relative cursor-pointer flex items-center justify-center text-white"
@@ -102,19 +95,6 @@ export default function HomePage() {
               </div>
             )}
           </div>
-        </div>
-
-        <div className="max-w-[680px] mx-auto text-center">
-          <button
-            onClick={scrollToForm}
-            className="bg-[#1F4D3A] hover:bg-[#16382a] text-white font-bold text-lg sm:text-xl px-8 py-4 rounded-md transition-all cursor-pointer inline-block"
-          >
-            Book a free visit
-          </button>
-          
-          <p className="text-base text-neutral-600 mt-4 font-normal">
-            Free 30-minute visit. You keep the layout sketch, whoever you hire.
-          </p>
         </div>
       </section>
 
