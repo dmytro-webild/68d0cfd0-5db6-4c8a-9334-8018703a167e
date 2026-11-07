@@ -3,10 +3,12 @@ import { useState } from 'react';
 export default function HomePage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [formData, setFormData] = useState({
     name: '',
-    contact: '',
-    community: '',
+    phone: '',
+    email: '',
+    area: '',
     projectType: 'Basement',
   });
 
@@ -21,6 +23,42 @@ export default function HomePage() {
     e.preventDefault();
     setSubmitted(true);
   };
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const costItems = [
+    { label: 'Basic basement finishing', price: '$35,000–$55,000' },
+    { label: 'Basement with bathroom', price: '$50,000–$85,000' },
+    { label: 'Premium basement', price: '$90,000–$140,000+' },
+    { label: 'Legal basement suite', price: '$60,000–$130,000+' },
+    { label: 'Kitchen refresh', price: '$10,000–$25,000' },
+    { label: 'Full kitchen renovation', price: '$35,000–$70,000' },
+    { label: 'High-end kitchen', price: '$80,000–$140,000+' },
+    { label: 'Bathroom renovation', price: '$12,000–$25,000' },
+    { label: 'Ensuite renovation', price: '$30,000–$65,000+' },
+    { label: 'Whole-house renovation', price: '$90–$250+ per sq. ft.' },
+  ];
+
+  const faqItems = [
+    {
+      q: 'Do you handle permits?',
+      a: 'Yes. We apply and book the inspections.',
+    },
+    {
+      q: 'What if you find something behind the walls?',
+      a: 'We write it up with a price. Nothing happens until you sign it.',
+    },
+    {
+      q: 'Do we have to move out?',
+      a: 'Almost never. We plan the work around your family.',
+    },
+    {
+      q: 'Why only one project at a time?',
+      a: "So your job never waits on someone else's. It also means our calendar fills up, so reach out early.",
+    },
+  ];
 
   return (
     <div className="w-full bg-white text-[#111111] selection:bg-[#1F4D3A] selection:text-white">
@@ -139,7 +177,7 @@ export default function HomePage() {
       {/* 4. ONE PROJECT AT A TIME */}
       <section className="py-24 md:py-36 px-6">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-          {/* Photo slot (mobile top) */}
+          {/* Clean Image Slot */}
           <div className="w-full aspect-[4/3] bg-neutral-100 rounded-lg" />
 
           <div>
@@ -174,24 +212,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. BOOKING FORM */}
-      <section id="form" className="py-24 md:py-36 px-6">
-        <div className="max-w-[540px] mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center">
-            Book a free visit
+      {/* 6. WHAT IT COSTS */}
+      <section className="py-24 md:py-36 px-6">
+        <div className="max-w-[680px] mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center mb-12">
+            What it costs.
           </h2>
 
-          <p className="text-base sm:text-lg text-neutral-600 text-center mt-4 mb-10 font-normal">
-            Free 30-minute visit. You keep the layout sketch, whoever you hire.
+          <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+            {costItems.map((item, idx) => (
+              <div 
+                key={idx} 
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg text-[#111111]"
+              >
+                <span className="font-normal">{item.label}</span>
+                <span className="font-bold">{item.price}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-base sm:text-lg text-neutral-600 text-center mt-8 font-normal">
+            You'll get an exact, fixed price after the free visit.
+          </p>
+        </div>
+      </section>
+
+      {/* 7. QUESTIONS */}
+      <section className="py-24 md:py-36 px-6">
+        <div className="max-w-[680px] mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center mb-12">
+            Questions.
+          </h2>
+
+          <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+            {faqItems.map((item, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div key={index} className="py-5">
+                  <button
+                    onClick={() => toggleFaq(index)}
+                    className="w-full flex items-center justify-between text-left focus:outline-none cursor-pointer"
+                  >
+                    <span className="text-lg sm:text-[20px] font-bold text-[#111111] pr-4">
+                      {item.q}
+                    </span>
+                    <span className="text-xl font-bold text-[#111111] select-none">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <p className="text-base sm:text-lg text-[#111111] mt-3 leading-relaxed font-normal">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FINAL CALL TO ACTION + FORM */}
+      <section id="form" className="py-24 md:py-36 px-6">
+        <div className="max-w-[540px] mx-auto text-center">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111]">
+            Book your free visit.
+          </h2>
+
+          <p className="text-base sm:text-lg text-neutral-600 mt-4 mb-10 font-normal">
+            30 minutes. No pitch. You keep the sketch.
           </p>
 
           {submitted ? (
-            <div className="p-8 text-center bg-neutral-50 rounded-lg">
-              <p className="text-xl font-bold text-[#1F4D3A] mb-2">Thank you.</p>
-              <p className="text-neutral-700">We will reach out shortly to schedule your free visit.</p>
+            <div className="py-8 px-6 text-center">
+              <p className="text-xl font-bold text-[#1F4D3A] mb-2">
+                Got it. Peter will get back to you within 3 hours.
+              </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6 text-left">
               <div>
                 <label className="block text-sm font-bold text-[#111111] mb-2">
                   Name
@@ -202,33 +301,47 @@ export default function HomePage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
-                  placeholder="Your full name"
+                  placeholder="Your name"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-bold text-[#111111] mb-2">
-                  Phone or email
+                  Phone
                 </label>
                 <input
-                  type="text"
+                  type="tel"
                   required
-                  value={formData.contact}
-                  onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
-                  placeholder="Phone number or email address"
+                  placeholder="Phone number"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-bold text-[#111111] mb-2">
-                  Community (Cochrane / Calgary)
+                  Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
+                  placeholder="Email address"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-[#111111] mb-2">
+                  Area (Cochrane / Calgary)
                 </label>
                 <input
                   type="text"
                   required
-                  value={formData.community}
-                  onChange={(e) => setFormData({ ...formData, community: e.target.value })}
+                  value={formData.area}
+                  onChange={(e) => setFormData({ ...formData, area: e.target.value })}
                   className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
                   placeholder="Which area?"
                 />
@@ -243,12 +356,11 @@ export default function HomePage() {
                   onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                   className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
                 >
-                  <option value="Basement">Basement development</option>
-                  <option value="Garage">Garage transformation</option>
-                  <option value="Trim">Trim and finish carpentry</option>
-                  <option value="Bathroom">Bathroom refresh</option>
-                  <option value="Kitchen">Kitchen refresh</option>
-                  <option value="Other">Other renovation</option>
+                  <option value="Basement">Basement</option>
+                  <option value="Kitchen">Kitchen</option>
+                  <option value="Bathroom">Bathroom</option>
+                  <option value="Garage">Garage</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 
@@ -260,6 +372,10 @@ export default function HomePage() {
               </button>
             </form>
           )}
+
+          <p className="text-sm sm:text-base text-neutral-600 mt-8 font-normal">
+            Or call or text Peter: (647) 675-5509 · peter.nehaj@gmail.com
+          </p>
         </div>
       </section>
 
