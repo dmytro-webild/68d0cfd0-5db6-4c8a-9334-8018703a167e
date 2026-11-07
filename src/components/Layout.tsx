@@ -3,6 +3,7 @@ import FooterSimple from '@/components/sections/footer/FooterSimple';
 import SectionErrorBoundary from "@/components/ui/SectionErrorBoundary";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import StickyMobileBar from "@/components/sections/nehaj/StickyMobileBar";
+import TopBar from "@/components/sections/nehaj/TopBar";
 import { Outlet } from 'react-router-dom';
 import { StyleProvider } from "@/components/ui/StyleProvider";
 
@@ -18,6 +19,7 @@ export default function Layout() {
   return (
     <StyleProvider buttonVariant="bubble" siteBackground="gridDots">
       <SiteBackgroundSlot />
+      <TopBar />
       <SectionErrorBoundary name="navbar">
         <NavbarInline
           logo="Nehaj Renovations"
