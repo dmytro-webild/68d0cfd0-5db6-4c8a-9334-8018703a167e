@@ -9,13 +9,12 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 
 export default function Layout() {
   const navItems = [
-    { name: "The Reframe", href: "#reframe" },
-    { name: "Why Sideways", href: "#why-sideways" },
-    { name: "Process", href: "#process" },
-    { name: "One Project", href: "#one-project" },
-    { name: "Services", href: "#services" },
+    { name: "What We Build", href: "#what-we-build" },
+    { name: "Our Work", href: "#our-work" },
+    { name: "Costs", href: "#costs" },
+    { name: "Living Through It", href: "#living-through-it" },
+    { name: "Protection", href: "#protection" },
     { name: "FAQ", href: "#faq" },
-    { name: "Book Visit", href: "#book" },
   ];
 
   return (
@@ -56,13 +55,13 @@ export default function Layout() {
               ],
             },
             {
-              title: "Renovations",
+              title: "Renovations & Pricing",
               items: [
-                { label: "Basement Development", href: "#services" },
-                { label: "Garage Transformation", href: "#services" },
-                { label: "Trim & Finish Carpentry", href: "#services" },
-                { label: "Flooring & Interior Refresh", href: "#services" },
-                { label: "Bathroom & Kitchen Refresh", href: "#services" },
+                { label: "What We Build", href: "#what-we-build" },
+                { label: "Real Projects Gallery", href: "#our-work" },
+                { label: "Transparent Pricing", href: "#costs" },
+                { label: "Living Through It", href: "#living-through-it" },
+                { label: "How You're Protected", href: "#protection" },
               ],
             },
           ]}
