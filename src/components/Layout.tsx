@@ -9,9 +9,11 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 
 export default function Layout() {
   const navItems = [
-    { name: "About", href: "#about" },
+    { name: "The Reframe", href: "#reframe" },
+    { name: "Why Sideways", href: "#why-sideways" },
+    { name: "Process", href: "#process" },
+    { name: "One Project", href: "#one-project" },
     { name: "Services", href: "#services" },
-    { name: "Our Promise", href: "#promise" },
     { name: "FAQ", href: "#faq" },
     { name: "Book Visit", href: "#book" },
   ];
