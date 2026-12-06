@@ -22,10 +22,30 @@ export default function HomePage() {
   };
 
   const costItems = [
-    { label: 'Basements', price: '$35,000 – $140,000+' },
-    { label: 'Kitchens', price: '$10,000 – $140,000+' },
-    { label: 'Bathrooms', price: '$12,000 – $65,000+' },
-    { label: 'Whole house', price: '$90 – $250+ / sq. ft.' },
+    {
+      title: 'Basement Finishing',
+      price: 'Starting at $35,000',
+      description: 'Turn an unfinished basement into a space you actually use.',
+      image: 'photo://finished modern basement renovation architectural design',
+    },
+    {
+      title: 'Kitchen Renovations',
+      price: 'Starting at $10,000',
+      description: 'From updating your existing kitchen to completely reworking its layout.',
+      image: 'photo://modern architectural kitchen renovation with island',
+    },
+    {
+      title: 'Bathroom Renovations',
+      price: 'Starting at $12,000',
+      description: 'From replacing outdated fixtures and finishes to a complete bathroom remodel.',
+      image: 'photo://luxury modern bathroom renovation architectural design',
+    },
+    {
+      title: 'Whole-Home Renovations',
+      price: 'Starting at $90 per sq. ft.',
+      description: 'Rework multiple rooms, layouts and finishes throughout your home.',
+      image: 'photo://architectural whole home renovation interior design',
+    },
   ];
 
   const faqItems = [
@@ -179,29 +199,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. WHAT IT COSTS */}
-      <section className="py-24 md:py-36 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#111111] text-center mb-12 md:mb-16">
-            What it costs.
-          </h2>
+      {/* 6. WHAT IT COSTS (LET'S TALK NUMBERS) */}
+      <section id="costs" className="py-24 md:py-36 px-6 sm:px-8 bg-[#F7F7F5] text-[#1C2023] rounded-none">
+        <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
+          <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#1C2023] mb-4 rounded-none">
+              Let's talk numbers.
+            </h2>
+            <p className="text-lg sm:text-xl text-[#1C2023]/80 font-normal leading-relaxed">
+              No two homes are the same, but here's what you can expect to budget for your renovation.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
+          {/* 2x2 Architectural Grid (Desktop) / 1 Column (Mobile) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {costItems.map((item, idx) => (
-              <div key={idx} className="flex flex-col items-center">
-                <span className="text-sm sm:text-base text-neutral-500 font-normal mb-1 sm:mb-2">
-                  {item.label}
-                </span>
-                <span className="text-xl sm:text-2xl md:text-3xl font-bold text-[#111111] tracking-tight">
-                  {item.price}
-                </span>
+              <div 
+                key={idx} 
+                className="bg-white border border-[#1C2023]/15 rounded-none shadow-none flex flex-col overflow-hidden"
+              >
+                {/* Large Architectural Image Slot */}
+                <div className="w-full aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-[#1C2023]/15 rounded-none">
+                  <img 
+                    src={item.image} 
+                    alt={item.title} 
+                    className="w-full h-full object-cover rounded-none"
+                  />
+                </div>
+
+                {/* Card Content */}
+                <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between bg-white rounded-none">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C2023] mb-2 rounded-none">
+                      {item.title}
+                    </h3>
+                    <div className="text-xl sm:text-2xl font-bold text-[#243D36] tracking-tight mb-4 rounded-none">
+                      {item.price}
+                    </div>
+                    <p className="text-base text-[#1C2023]/80 leading-relaxed font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
 
-          <p className="text-base sm:text-lg text-neutral-500 text-center mt-12 md:mt-16 font-normal">
-            Every home is different. You'll get an exact, fixed price after the free visit.
-          </p>
+          {/* Reassurance text & CTA */}
+          <div className="mt-16 md:mt-20 max-w-2xl mx-auto text-center border-t border-[#1C2023]/15 pt-12">
+            <p className="text-base sm:text-lg text-[#1C2023]/80 leading-relaxed mb-8 font-normal">
+              These are starting prices, not final quotes. Your actual cost depends on the size of your space, materials and scope of work. We'll discuss everything during your free in-home consultation.
+            </p>
+
+            <a
+              href="#form"
+              className="inline-block bg-[#243D36] hover:bg-[#1a2c27] text-white font-bold text-lg px-8 py-4 rounded-none shadow-none transition-colors duration-200"
+            >
+              Get a quote.
+            </a>
+          </div>
         </div>
       </section>
 
