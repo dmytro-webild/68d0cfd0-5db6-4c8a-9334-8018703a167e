@@ -204,6 +204,9 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#1C2023] mb-4">
+              Let's talk numbers.
+            </h2>
             <p className="text-lg sm:text-xl text-[#1C2023]/80 font-normal leading-relaxed">
               No two homes are the same, but here's what you can expect to budget for your renovation.
             </p>
