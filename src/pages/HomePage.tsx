@@ -466,7 +466,7 @@ export default function HomePage() {
           )}
 
           <p className="text-sm sm:text-base text-neutral-600 mt-8 font-normal">
-            Or call or text Peter: (647) 675-5509 · peter.nehaj@gmail.com
+            Or call or text Peter: (647) 675-5509 · info@nehajrenovations.com
           </p>
         </div>
       </section>

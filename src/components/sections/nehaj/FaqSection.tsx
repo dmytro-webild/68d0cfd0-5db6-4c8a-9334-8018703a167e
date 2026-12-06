@@ -29,7 +29,7 @@ export default function FaqSection() {
     },
     {
       question: "How do I contact Peter directly?",
-      answer: "You can call or text Peter Nehaj directly at (647) 675-5509 or email peter.nehaj@gmail.com.",
+      answer: "You can call or text Peter Nehaj directly at (647) 675-5509 or email info@nehajrenovations.com.",
     },
   ];
 
