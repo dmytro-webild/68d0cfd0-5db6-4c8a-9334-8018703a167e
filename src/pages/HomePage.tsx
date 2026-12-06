@@ -26,25 +26,25 @@ export default function HomePage() {
       title: 'Basement Finishing',
       price: 'Starting at $35,000',
       description: 'Turn an unfinished basement into a space you actually use.',
-      image: 'photo://finished modern basement renovation architectural design',
+      image: 'https://img.b2bpic.net/free-photo/life-style_1122-1801.jpg',
     },
     {
       title: 'Kitchen Renovations',
       price: 'Starting at $10,000',
       description: 'From updating your existing kitchen to completely reworking its layout.',
-      image: 'photo://modern architectural kitchen renovation with island',
+      image: 'https://img.b2bpic.net/free-photo/kitchen-work_1098-13989.jpg',
     },
     {
       title: 'Bathroom Renovations',
       price: 'Starting at $12,000',
       description: 'From replacing outdated fixtures and finishes to a complete bathroom remodel.',
-      image: 'photo://luxury modern bathroom renovation architectural design',
+      image: 'https://img.b2bpic.net/free-photo/modern-interior-with-black-white-stripes_181624-168.jpg',
     },
     {
       title: 'Whole-Home Renovations',
       price: 'Starting at $90 per sq. ft.',
       description: 'Rework multiple rooms, layouts and finishes throughout your home.',
-      image: 'photo://architectural whole home renovation interior design',
+      image: 'https://img.b2bpic.net/free-photo/3d-rendering-dining-room-kitchen-with-luxury-decor_105762-2054.jpg',
     },
   ];
 
