@@ -98,13 +98,13 @@ export default function FeasibilityBookingSection() {
                 </a>
 
                 <a
-                  href="mailto:peter.nehaj@gmail.com"
+                  href="mailto:info@nehajrenovations.com"
                   className="flex items-center gap-3 p-3 rounded-xl bg-background border border-accent/20 hover:border-accent/40 transition-colors"
                 >
                   <Mail className="w-5 h-5 text-accent" />
                   <div>
                     <p className="text-xs text-foreground/70">Email directly</p>
-                    <p className="text-sm font-semibold text-foreground">peter.nehaj@gmail.com</p>
+                    <p className="text-sm font-semibold text-foreground">info@nehajrenovations.com</p>
                   </div>
                 </a>
 
@@ -255,7 +255,7 @@ export default function FeasibilityBookingSection() {
                     Thank you, {formData.name}. Peter Nehaj will contact you shortly at {formData.phone} to confirm your 30-minute visit.
                   </p>
                   <p className="text-xs text-accent font-medium pt-2">
-                    Direct phone: (647) 675-5509 • Email: peter.nehaj@gmail.com
+                    Direct phone: (647) 675-5509 • Email: info@nehajrenovations.com
                   </p>
                   <button
                     type="button"
