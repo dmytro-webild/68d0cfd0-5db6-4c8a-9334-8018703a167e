@@ -199,14 +199,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. WHAT IT COSTS (LET'S TALK NUMBERS) */}
+      {/* 6. WHAT IT COSTS */}
       <section id="costs" className="py-24 md:py-36 px-6 sm:px-8 bg-[#F7F7F5] text-[#1C2023] rounded-none">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.15] text-[#1C2023] mb-4 rounded-none">
-              Let's talk numbers.
-            </h2>
             <p className="text-lg sm:text-xl text-[#1C2023]/80 font-normal leading-relaxed">
               No two homes are the same, but here's what you can expect to budget for your renovation.
             </p>
@@ -246,18 +243,11 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Reassurance text & CTA */}
+          {/* Reassurance text */}
           <div className="mt-16 md:mt-20 max-w-2xl mx-auto text-center border-t border-[#1C2023]/15 pt-12">
-            <p className="text-base sm:text-lg text-[#1C2023]/80 leading-relaxed mb-8 font-normal">
+            <p className="text-base sm:text-lg text-[#1C2023]/80 leading-relaxed font-normal">
               These are starting prices, not final quotes. Your actual cost depends on the size of your space, materials and scope of work. We'll discuss everything during your free in-home consultation.
             </p>
-
-            <a
-              href="#form"
-              className="inline-block bg-[#243D36] hover:bg-[#1a2c27] text-white font-bold text-lg px-8 py-4 rounded-none shadow-none transition-colors duration-200"
-            >
-              Get a quote.
-            </a>
           </div>
         </div>
       </section>
