@@ -110,7 +110,7 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <span className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  Watch this first.
+                  Under Progress
                 </span>
               </div>
             )}
