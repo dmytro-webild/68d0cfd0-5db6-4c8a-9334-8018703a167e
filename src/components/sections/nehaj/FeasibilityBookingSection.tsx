@@ -1,9 +1,10 @@
 import { useState } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { Phone, Mail, MapPin, CheckCircle, FileText, Clock, User } from "lucide-react";
+import { useSiteForm } from "@/components/kit/submitForm";
 
 export default function FeasibilityBookingSection() {
-  const [submitted, setSubmitted] = useState(false);
+  const form = useSiteForm();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -12,11 +13,6 @@ export default function FeasibilityBookingSection() {
     service: "Basement Development & Refresh",
     notes: "",
   });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <section id="book" data-section="book" className="py-20 border-t border-accent/15">
@@ -122,8 +118,18 @@ export default function FeasibilityBookingSection() {
           {/* Interactive Form */}
           <ScrollReveal variant="slide-up" delay={0.2} className="lg:col-span-7">
             <div className="card p-8 rounded-2xl border border-accent/30 shadow-lg">
-              {!submitted ? (
-                <form onSubmit={handleSubmit} className="space-y-6">
+              {!form.sent ? (
+                <form onSubmit={form.onSubmit} className="space-y-6">
+                  {form.honeypot}
+                  <input type="hidden" name="_subject" value="New Site Visit Request – Nehaj Renovations" />
+                  <input type="hidden" name="subject" value="New Site Visit Request – Nehaj Renovations" />
+
+                  {form.failed && (
+                    <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm font-medium">
+                      {form.error || "Your request could not be sent. Please try again."}
+                    </div>
+                  )}
+
                   <div>
                     <h3 className="text-2xl font-serif font-bold text-foreground mb-2">
                       Book Your Feasibility Visit
@@ -141,6 +147,7 @@ export default function FeasibilityBookingSection() {
                       <input
                         type="text"
                         id="name"
+                        name="name"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -156,6 +163,7 @@ export default function FeasibilityBookingSection() {
                       <input
                         type="tel"
                         id="phone"
+                        name="phone"
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -173,6 +181,7 @@ export default function FeasibilityBookingSection() {
                       <input
                         type="email"
                         id="email"
+                        name="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -187,6 +196,7 @@ export default function FeasibilityBookingSection() {
                       </label>
                       <select
                         id="location"
+                        name="location"
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-background border border-accent/30 text-foreground text-sm focus:outline-none focus:border-accent"
@@ -204,6 +214,7 @@ export default function FeasibilityBookingSection() {
                     </label>
                     <select
                       id="service"
+                      name="service"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-background border border-accent/30 text-foreground text-sm focus:outline-none focus:border-accent"
@@ -223,6 +234,7 @@ export default function FeasibilityBookingSection() {
                     </label>
                     <textarea
                       id="notes"
+                      name="notes"
                       rows={3}
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -234,9 +246,10 @@ export default function FeasibilityBookingSection() {
                   {/* Single CTA Button Submit */}
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-xl primary-button text-primary-cta-text font-semibold text-base shadow-md hover:scale-[1.01] transition-transform cursor-pointer"
+                    disabled={form.sending}
+                    className="w-full py-4 px-6 rounded-xl primary-button text-primary-cta-text font-semibold text-base shadow-md hover:scale-[1.01] transition-transform cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >
-                    Book your free feasibility visit
+                    {form.sending ? "Sending..." : "Book your free feasibility visit"}
                   </button>
 
                   <p className="text-xs text-center text-foreground/70">
@@ -252,18 +265,11 @@ export default function FeasibilityBookingSection() {
                     Feasibility Visit Requested
                   </h3>
                   <p className="text-base text-foreground/90 max-w-md mx-auto">
-                    Thank you, {formData.name}. Peter Nehaj will contact you shortly at {formData.phone} to confirm your 30-minute visit.
+                    Thank you{formData.name ? `, ${formData.name}` : ""}. Peter Nehaj will contact you shortly to confirm your 30-minute visit.
                   </p>
                   <p className="text-xs text-accent font-medium pt-2">
                     Direct phone: (647) 675-5509 • Email: info@nehajrenovations.com
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="mt-4 text-xs underline text-foreground/70"
-                  >
-                    Submit another request
-                  </button>
                 </div>
               )}
             </div>
