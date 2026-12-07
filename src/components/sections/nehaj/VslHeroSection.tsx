@@ -149,7 +149,7 @@ export default function VslHeroSection() {
                             Luxury Finished Basement Project
                           </p>
                           <p className="text-xs text-[#D6D5D0] drop-shadow">
-                            Click center to play Peter&apos;s introduction video
+                            Under Progress
                           </p>
                         </div>
                         <span className="text-[10px] sm:text-xs font-mono bg-[#1C2023]/90 text-[#D6D5D0] px-2.5 py-1 rounded border border-[#D6D5D0]/30 backdrop-blur-sm">
