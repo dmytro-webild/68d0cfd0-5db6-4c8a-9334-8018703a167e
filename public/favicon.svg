@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <rect width="512" height="512" rx="112" fill="#1F4D3A" />
-  <path 
-    d="M 136 376 L 136 136 L 200 136 L 312 300 L 312 136 L 376 136 L 376 376 L 312 376 L 200 212 L 200 376 Z" 
-    fill="#FFFFFF" 
+  <path
+    d="M 144 416 V 96 L 368 416 V 96"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="18"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+    stroke-miterlimit="10"
   />
 </svg>
