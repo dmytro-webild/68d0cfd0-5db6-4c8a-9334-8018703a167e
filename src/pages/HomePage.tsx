@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { useSiteForm } from '@/components/kit/submitForm';
 
 export default function HomePage() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const form = useSiteForm();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -11,11 +12,6 @@ export default function HomePage() {
     area: '',
     projectType: 'Basement',
   });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -345,20 +341,31 @@ export default function HomePage() {
             30 minutes. No pitch. You keep the sketch.
           </p>
 
-          {submitted ? (
+          {form.sent ? (
             <div className="py-8 px-6 text-center">
               <p className="text-xl font-bold text-[#1F4D3A] mb-2">
                 Got it. Peter will get back to you within 3 hours.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6 text-left">
+            <form onSubmit={form.onSubmit} className="space-y-6 text-left">
+              {form.honeypot}
+              <input type="hidden" name="_subject" value="New Site Visit Request – Nehaj Renovations" />
+              <input type="hidden" name="subject" value="New Site Visit Request – Nehaj Renovations" />
+
+              {form.failed && (
+                <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm font-medium">
+                  {form.error || "Your request could not be sent. Please try again."}
+                </div>
+              )}
+
               <div>
                 <label className="block text-sm font-bold text-[#111111] mb-2">
                   Name
                 </label>
                 <input
                   type="text"
+                  name="name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -373,6 +380,7 @@ export default function HomePage() {
                 </label>
                 <input
                   type="tel"
+                  name="phone"
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -387,6 +395,7 @@ export default function HomePage() {
                 </label>
                 <input
                   type="email"
+                  name="email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -401,6 +410,7 @@ export default function HomePage() {
                 </label>
                 <input
                   type="text"
+                  name="area"
                   required
                   value={formData.area}
                   onChange={(e) => setFormData({ ...formData, area: e.target.value })}
@@ -414,6 +424,7 @@ export default function HomePage() {
                   Project type
                 </label>
                 <select
+                  name="projectType"
                   value={formData.projectType}
                   onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                   className="w-full px-4 py-3 bg-neutral-100 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1F4D3A] text-[#111111]"
@@ -428,9 +439,10 @@ export default function HomePage() {
 
               <button
                 type="submit"
-                className="w-full bg-[#1F4D3A] hover:bg-[#16382a] text-white font-bold text-lg px-8 py-4 rounded-md transition-all cursor-pointer mt-4"
+                disabled={form.sending}
+                className="w-full bg-[#1F4D3A] hover:bg-[#16382a] disabled:opacity-75 disabled:cursor-not-allowed text-white font-bold text-lg px-8 py-4 rounded-md transition-all cursor-pointer mt-4"
               >
-                Book a free visit
+                {form.sending ? 'Sending...' : 'Book a free visit'}
               </button>
             </form>
           )}
