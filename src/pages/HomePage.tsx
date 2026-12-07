@@ -120,7 +120,7 @@ export default function HomePage() {
         {/* Google Review Star Rating Element below VSL */}
         <div className="flex justify-center mt-8">
           <a
-            href="https://www.google.com/search?kgmid=/g/11mcjb875w&q=NehajRenovations"
+            href="https://share.google/mScDDCeLQ10ckG0Wn"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#F9F9F8] hover:bg-[#F0F0EE] border border-neutral-200/80 rounded-full shadow-2xs transition-all duration-200 group cursor-pointer"
